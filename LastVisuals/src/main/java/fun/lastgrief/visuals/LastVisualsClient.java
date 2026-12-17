@@ -1,6 +1,6 @@
 package fun.lastgrief.visuals;
 
-import fun.lastgrief.visuals.mixin.MinecraftClientAccessor;
+import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import java.util.UUID;
@@ -67,6 +67,16 @@ public class LastVisualsClient implements ClientModInitializer {
         });
     }
 
+    private static void setSession(MinecraftClient client, Session next) throws Exception {
+        for (Field f : MinecraftClient.class.getDeclaredFields()) {
+            if (f.getType() == Session.class) {
+                f.setAccessible(true);
+                f.set(client, next);
+                return;
+            }
+        }
+    }
+
     private static class NickScreen extends Screen {
         private final Screen parent;
         private TextFieldWidget field;
@@ -93,7 +103,10 @@ public class LastVisualsClient implements ClientModInitializer {
                     if (nick.matches("[A-Za-z0-9_]{3,16}")) {
                         UUID id = UUID.nameUUIDFromBytes(("OfflinePlayer:" + nick).getBytes(StandardCharsets.UTF_8));
                         Session next = new Session(nick, id, "", Optional.empty(), Optional.empty(), Session.AccountType.LEGACY);
-                        ((MinecraftClientAccessor) this.client).lastvisuals$setSession(next);
+                        try {
+                            setSession(this.client, next);
+                        } catch (Exception ignored) {
+                        }
                     }
                     this.client.setScreen(parent);
                 }
@@ -105,4 +118,3 @@ public class LastVisualsClient implements ClientModInitializer {
         }
     }
 }
-
