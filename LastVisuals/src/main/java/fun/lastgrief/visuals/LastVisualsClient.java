@@ -31,6 +31,7 @@ public class LastVisualsClient implements ClientModInitializer {
     public void onInitializeClient() {
         HitParticles.register();
         KeyBinds.register();
+        TargetHUD.register();
 
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (screen instanceof TitleScreen) {
