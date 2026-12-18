@@ -120,4 +120,3 @@ public class LastVisualsClient implements ClientModInitializer {
         }
     }
 }
-
