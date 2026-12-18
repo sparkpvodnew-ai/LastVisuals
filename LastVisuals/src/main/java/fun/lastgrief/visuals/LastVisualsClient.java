@@ -30,6 +30,7 @@ public class LastVisualsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         HitParticles.register();
+        KeyBinds.register();
 
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (screen instanceof TitleScreen) {
@@ -118,3 +119,4 @@ public class LastVisualsClient implements ClientModInitializer {
         }
     }
 }
+
